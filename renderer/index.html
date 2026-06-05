@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TopBar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bar">
+
+    <!-- ── LEFT ZONE — always-visible album art + media text ──────────────── -->
+    <div id="left-zone">
+      <div id="album-art-wrap">
+        <img id="album-art" src="" alt="Album art" draggable="false">
+        <div id="album-placeholder">
+          <!-- Musical note icon -->
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M8 15V6l8-2v9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="15" r="2" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="14" cy="13" r="2" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </div>
+      </div>
+      <div id="media-text">
+        <div id="media-title">Nothing playing</div>
+        <div id="media-sub">—</div>
+      </div>
+    </div>
+
+    <!-- ── CENTER ZONE — scrollable sections ─────────────────────────────── -->
+    <div id="center-zone">
+
+      <!-- Section 0 — Media (extended now-playing) -->
+      <div class="section active" id="section-0">
+        <div class="sec-inner sec-media">
+          <div class="media-info-stack">
+            <span id="s0-title" class="s0-title">Nothing playing</span>
+            <span id="s0-sub" class="s0-sub">No media session</span>
+          </div>
+          <div id="media-progress-wrap">
+            <div id="media-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1 — Clock -->
+      <div class="section" id="section-1">
+        <div class="sec-inner" id="clock-row">
+          <span id="clock-time">00:00</span>
+          <span class="div-v"></span>
+          <span id="clock-day">Mon</span>
+          <span class="div-v"></span>
+          <span id="clock-date">Jun 1</span>
+        </div>
+      </div>
+
+      <!-- Section 2 — System stats -->
+      <div class="section" id="section-2">
+        <div class="sec-inner" id="stats-row">
+          <div class="stat-item">
+            <span class="stat-lbl">CPU</span>
+            <div class="stat-track"><div class="stat-fill cpu-fill" id="cpu-bar"></div></div>
+            <span class="stat-val" id="cpu-val">0%</span>
+          </div>
+          <span class="div-v"></span>
+          <div class="stat-item">
+            <span class="stat-lbl">GPU</span>
+            <div class="stat-track"><div class="stat-fill gpu-fill" id="gpu-bar"></div></div>
+            <span class="stat-val" id="gpu-val">0%</span>
+          </div>
+          <span class="div-v"></span>
+          <div class="stat-item">
+            <span class="stat-lbl">RAM</span>
+            <div class="stat-track"><div class="stat-fill ram-fill" id="ram-bar"></div></div>
+            <span class="stat-val" id="ram-val">0 GB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 — Quick launch -->
+      <div class="section" id="section-3">
+        <div class="sec-inner input-row" id="launcher-wrap">
+          <svg class="input-icon" viewBox="0 0 16 16" fill="none">
+            <circle cx="6.5" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="9.2" y1="9.2" x2="13" y2="13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <input id="launcher-input" type="text"
+                 placeholder="Search apps or web…"
+                 autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+
+      <!-- Section 4 — ARIA -->
+      <div class="section" id="section-4">
+        <div class="sec-inner input-row" id="aria-wrap">
+          <svg class="input-icon" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2 C8 2 5 6 3 8 C5 8.5 7 8 8 8 C9 8 11 8.5 13 8 C11 6 8 2 8 2Z"
+                  stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M8 8 L8 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <input id="aria-input" type="text"
+                 placeholder="Ask ARIA…"
+                 autocomplete="off" spellcheck="false">
+          <div id="aria-actions">
+            <svg id="aria-history-btn" title="Conversation history" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M8 4 V8 L10 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <svg id="aria-clear-btn" title="New conversation" viewBox="0 0 16 16" fill="none">
+              <path d="M3 5 L13 5 M5 5 L5 13 C5 14 6 14 6 14 L10 14 C10 14 11 14 11 13 L11 5 M6 5 L6 3 C6 2 7 2 7 2 L9 2 C9 2 10 2 10 3 L10 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <svg id="aria-settings-btn" viewBox="0 0 16 16" fill="none" style="width: 14px; height: 14px; cursor: pointer; color: var(--icon-default);">
+            <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 2 L8 4 M8 12 L8 14 M2 8 L4 8 M12 8 L14 8 M3.5 3.5 L5 5 M11 11 L12.5 12.5 M3.5 12.5 L5 11 M11 5 L12.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Toast overlay (inside center zone) -->
+      <div id="toast"></div>
+    </div>
+
+    <!-- ── RIGHT ZONE — dots + media controls ────────────────────────────── -->
+    <div id="right-zone">
+      <!-- Section indicator dots -->
+      <div id="dots">
+        <span class="dot active" data-idx="0" role="button" aria-label="Media section"></span>
+        <span class="dot"        data-idx="1" role="button" aria-label="Clock section"></span>
+        <span class="dot"        data-idx="2" role="button" aria-label="Stats section"></span>
+        <span class="dot"        data-idx="3" role="button" aria-label="Launch section"></span>
+        <span class="dot"        data-idx="4" role="button" aria-label="ARIA section"></span>
+      </div>
+
+      <!-- Thin separator -->
+      <span class="div-v" style="height:16px"></span>
+
+      <!-- Media control buttons -->
+      <div id="controls">
+        <button class="ctrl-btn" id="btn-like" title="Like">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M10 16 C10 16 3 11.5 3 7 A4 4 0 0 1 10 4.35 A4 4 0 0 1 17 7 C17 11.5 10 16 10 16Z"
+                  stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="btn-volume" title="Volume">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M3 7.5h3.5l3.5-3v11l-3.5-3H3V7.5z"
+                  stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M13.5 6.5 A4 4 0 0 1 13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M15.5 4.5 A6.5 6.5 0 0 1 15.5 15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="btn-shuffle" title="Shuffle">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M3 7h2.5l2.5 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M3 13h2.5l7.5-9h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M13 7h3M15 5l2 2-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 10l4.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M13 13h3M15 11l2 2-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="btn-prev" title="Previous">
+          <svg viewBox="0 0 20 20" fill="none">
+            <line x1="4" y1="4" x2="4" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7 10l9-5.5v11L7 10z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn ctrl-play" id="btn-play" title="Play / Pause">
+          <!-- Play icon -->
+          <svg id="icon-play" viewBox="0 0 20 20" fill="none">
+            <path d="M6 4l11 6-11 6V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <!-- Pause icon (hidden by default) -->
+          <svg id="icon-pause" viewBox="0 0 20 20" fill="none" style="display:none">
+            <rect x="4.5" y="3.5" width="3.5" height="13" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="12"  y="3.5" width="3.5" height="13" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="btn-next" title="Next">
+          <svg viewBox="0 0 20 20" fill="none">
+            <line x1="16" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 4.5l9 5.5-9 5.5V4.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="btn-cast" title="Cast">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M2 13a8 8 0 0 1 8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M2 9A12 12 0 0 1 14 21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M2 5a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="2" cy="18" r="1.5" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="btn-more" title="More options">
+          <svg viewBox="0 0 20 20" fill="none">
+            <circle cx="4.5"  cy="10" r="1.3" fill="currentColor"/>
+            <circle cx="10"   cy="10" r="1.3" fill="currentColor"/>
+            <circle cx="15.5" cy="10" r="1.3" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay panels — MUST be before app.js so getElementById() finds them -->
+  <!-- Both are invisible until the window is expanded via expand-* IPC      -->
+  <div id="suggestions" style="display:none"></div>
+  <div id="aria-expanded" style="display:none">
+    <div id="aria-history-list" style="display:none"></div>
+    <div id="aria-response" style="display:none"></div>
+    <p id="aria-exp-hint">esc close</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

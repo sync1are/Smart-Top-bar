@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ARIA Settings</title>
+  <style>
+    body { 
+      background: #0d0d0d; 
+      color: rgba(255, 255, 255, 0.88); 
+      font-family: 'Inter', system-ui, sans-serif; 
+      padding: 20px; 
+      margin: 0; 
+    }
+    h2 { 
+      margin-top: 0; 
+      font-size: 16px; 
+      font-weight: 500; 
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label { 
+      display: block; 
+      font-size: 12px; 
+      color: rgba(255, 255, 255, 0.5); 
+      margin-bottom: 6px; 
+    }
+    select, input { 
+      width: 100%; 
+      padding: 8px 10px; 
+      background: rgba(255, 255, 255, 0.05); 
+      border: 1px solid rgba(255, 255, 255, 0.1); 
+      color: #fff; 
+      border-radius: 4px; 
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      box-sizing: border-box;
+    }
+    select:focus, input:focus {
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    button { 
+      margin-top: 10px; 
+      width: 100%; 
+      padding: 10px; 
+      background: rgba(255, 255, 255, 0.1); 
+      border: none; 
+      color: white; 
+      cursor: pointer; 
+      border-radius: 4px; 
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    button:hover { 
+      background: rgba(255, 255, 255, 0.2); 
+    }
+  </style>
+</head>
+<body>
+  <h2>ARIA Provider Settings</h2>
+  
+  <div class="form-group">
+    <label>AI Provider</label>
+    <select id="provider">
+      <option value="openai">OpenAI</option>
+      <option value="gemini">Google Gemini</option>
+      <option value="nvidia">Nvidia NIM</option>
+      <option value="localhost">Localhost (Legacy)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>OpenAI API Key</label>
+    <input type="password" id="openaiKey" placeholder="sk-..." />
+  </div>
+
+  <div class="form-group">
+    <label>Gemini API Key</label>
+    <input type="password" id="geminiKey" placeholder="AIza..." />
+  </div>
+
+  <div class="form-group">
+    <label>Nvidia NIM API Key</label>
+    <input type="password" id="nvidiaKey" placeholder="nvapi-..." />
+  </div>
+
+  <div class="form-group">
+    <label>AI Model Name (e.g. meta/llama-3.1-8b-instruct)</label>
+    <input type="text" id="aiModel" placeholder="Enter model name..." />
+  </div>
+
+  <div class="form-group">
+    <label>Bar Width (<span id="width-val">100</span>%)</label>
+    <input type="range" id="barWidth" min="20" max="100" step="1" />
+  </div>
+
+  <button id="save">Save Settings</button>
+
+  <script src="settings.js"></script>
+</body>
+</html>

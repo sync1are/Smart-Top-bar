@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.electron-gyp/
+*.log
+venv/
+
+.venv/
+./node_modules
+
+

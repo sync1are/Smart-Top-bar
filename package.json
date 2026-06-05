@@ -1,0 +1,23 @@
+{
+  "name": "topbar",
+  "version": "0.1.0",
+  "description": "Always-on-top Windows desktop toolbar",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "setup": "node setup.js"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "fuzzysort": "^2.0.4",
+    "systeminformation": "^5.22.0"
+  },
+  "optionalDependencies": {
+    "@napi-rs/windows-media-control": "^0.1.0"
+  },
+  "devDependencies": {
+    "electron": "^29.4.6",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { 
+      background: rgba(17, 17, 17, 0.96); 
+      color: rgba(255, 255, 255, 0.9); 
+      font-family: 'Inter', system-ui, sans-serif; 
+      padding: 16px 20px; 
+      margin: 0; 
+      overflow-y: auto; 
+      border: 1px solid rgba(255, 255, 255, 0.1); 
+      border-radius: 8px; 
+      backdrop-filter: blur(10px);
+      box-sizing: border-box;
+      height: 100%;
+    }
+    #response { 
+      font-size: 13.5px; 
+      line-height: 1.6; 
+      white-space: pre-wrap; 
+    }
+    .loading { 
+      opacity: 0.5; 
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 0.7; }
+      100% { opacity: 0.4; }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="response" class="loading">Thinking...</div>
+  <script>
+    const { ipcRenderer } = require('electron');
+    
+    ipcRenderer.on('update-response', (e, text, isLoading) => {
+      const el = document.getElementById('response');
+      el.textContent = text;
+      if (isLoading) el.classList.add('loading');
+      else el.classList.remove('loading');
+      
+      // Auto-scroll to bottom if needed
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+
+    // Close window on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') ipcRenderer.send('close-aria-response');
+    });
+  </script>
+</body>
+</html>

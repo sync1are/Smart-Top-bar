@@ -1,0 +1,26 @@
+appId: com.topdock.topbar
+productName: TopBar
+asar: true
+
+directories:
+  output: dist
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: TopBar
+
+files:
+  - "**/*"
+  - "!dist/**"
+  - "!.git/**"
+  - "!node_modules/.cache/**"
